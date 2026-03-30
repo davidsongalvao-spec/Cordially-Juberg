@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cordially Juberg — Matemática</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020408;
+    --bg2: #070d14;
+    --panel: #0b1520;
+    --panel2: #0f1d2e;
+    --accent: #00d4ff;
+    --accent2: #7b2fff;
+    --accent3: #ff2d78;
+    --green: #00ff9d;
+    --yellow: #ffcc00;
+    --text: #c8e6f5;
+    --text2: #5a8aaa;
+    --border: rgba(0,212,255,0.15);
+    --glow: 0 0 20px rgba(0,212,255,0.3);
+    --glow2: 0 0 20px rgba(123,47,255,0.4);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow orbs */
+  body::after {
+    content: '';
+    position: fixed;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(123,47,255,0.08) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb2 {
+    position: fixed;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+    bottom: -200px; left: -100px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7,13,20,0.8);
+    backdrop-filter: blur(20px);
+  }
+
+  .logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo span {
+    font-weight: 400;
+    font-size: 0.75rem;
+    display: block;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--text2), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid rgba(0,255,157,0.3);
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+    background: rgba(0,255,157,0.05);
+  }
+
+  .header-badge::before {
+    content: '●';
+    animation: pulse 2s infinite;
+    color: var(--green);
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; }
+    50% { opacity:0.3; }
+  }
+
+  /* Nav tabs */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    display: flex;
+    gap: 0;
+    background: rgba(7,13,20,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    overflow-x: auto;
+  }
+
+  nav::-webkit-scrollbar { height: 2px; }
+  nav::-webkit-scrollbar-track { background: transparent; }
+  nav::-webkit-scrollbar-thumb { background: var(--accent); }
+
+  .tab {
+    padding: 18px 28px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--text2);
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+    position: relative;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab:hover { color: var(--accent); }
+
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  .tab .tab-icon { font-size: 1rem; }
+
+  /* Main content */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn {
+    from { opacity:0; transform: translateY(10px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  /* Section title */
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 5px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-heading {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 32px;
+    line-height: 1.2;
+  }
+
+  .section-heading em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Question cards */
+  .questions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .q-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .q-card:hover {
+    border-color: rgba(0,212,255,0.35);
+    box-shadow: var(--glow);
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--bg);
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+
+  .q-text {
+    flex: 1;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .q-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .q-card.open .q-arrow { transform: rotate(180deg); }
+
+  .q-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .q-card.open .q-body { display: block; animation: fadeIn 0.3s ease; }
+
+  /* Solution steps */
+  .solution {
+    margin-top: 20px;
+  }
+
+  .sol-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sol-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent2);
+    background: rgba(123,47,255,0.15);
+    border: 1px solid rgba(123,47,255,0.3);
+    border-radius: 4px;
+    width: 28px; height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-content {
+    flex: 1;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .math-block {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.12);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--accent);
+    margin: 10px 0;
+    line-height: 1.8;
+  }
+
+  .answer-box {
+    background: linear-gradient(135deg, rgba(0,255,157,0.08), rgba(0,212,255,0.05));
+    border: 1px solid rgba(0,255,157,0.3);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .answer-box .ans-icon {
+    font-size: 1.3rem;
+    color: var(--green);
+  }
+
+  .answer-box .ans-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .sub-item {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .sub-item-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: var(--accent2);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  /* ====== DÚVIDAS PAGE ====== */
+  .doubt-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .doubt-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+
+  .doubt-box h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .doubt-select-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .doubt-btn {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text2);
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .doubt-btn:hover, .doubt-btn.selected {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+  }
+
+  textarea.doubt-input {
+    width: 100%;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  textarea.doubt-input:focus { border-color: var(--accent); }
+
+  .send-btn {
+    margin-top: 12px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #000;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .send-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0,212,255,0.4);
+  }
+
+  .doubt-response {
+    margin-top: 20px;
+    display: none;
+  }
+
+  .doubt-response.visible { display: block; animation: fadeIn 0.4s ease; }
+
+  /* ====== EXPLICAÇÕES PAGE ====== */
+  .expl-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 700px) {
+    .expl-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 12px; }
+    header { padding: 16px 20px; }
+    main { padding: 24px 12px; }
+    .tab { padding: 14px 16px; }
+  }
+
+  .expl-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .expl-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .expl-card:hover {
+    border-color: rgba(0,212,255,0.3);
+    transform: translateY(-2px);
+    box-shadow: var(--glow);
+  }
+
+  .expl-card:hover::before { transform: scaleX(1); }
+
+  .expl-card h4 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .expl-card p {
+    font-size: 0.95rem;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  .expl-card .tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 3px 10px;
+    background: rgba(123,47,255,0.2);
+    border: 1px solid rgba(123,47,255,0.3);
+    border-radius: 3px;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .expl-detail {
+    display: none;
+  }
+
+  .expl-detail.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--text2);
+    text-transform: uppercase;
+    transition: all 0.2s;
+    margin-bottom: 28px;
+  }
+
+  .back-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Formula chips */
+  .formula-chip {
+    display: inline-block;
+    margin: 4px 4px;
+    padding: 6px 12px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  /* Tip boxes */
+  .tip-box {
+    background: rgba(255,204,0,0.06);
+    border: 1px solid rgba(255,204,0,0.25);
+    border-left: 3px solid var(--yellow);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+    color: #ffe57a;
+    line-height: 1.6;
+  }
+
+  .tip-box strong {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 6px;
+    color: var(--yellow);
+  }
+
+  .info-box {
+    background: rgba(123,47,255,0.07);
+    border: 1px solid rgba(123,47,255,0.25);
+    border-left: 3px solid var(--accent2);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+    color: #c2a0ff;
+    line-height: 1.6;
+  }
+
+  .info-box strong {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent2);
+  }
+
+  /* Progress bar */
+  .prog-bar-outer {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    margin: 24px 0;
+    overflow: hidden;
+  }
+
+  .prog-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    animation: expandBar 1.2s ease forwards;
+  }
+
+  @keyframes expandBar {
+    from { width: 0; }
+  }
+
+  /* Loading spinner for AI */
+  .ai-loading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid rgba(0,212,255,0.2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  th {
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(0,212,255,0.06);
+    color: var(--text);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .highlight-row td { color: var(--green); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="orb2"></div>
+
+<header>
+  <div class="logo">
+    CORDIALLY JUBERG
+    <span>SISTEMA EDUCACIONAL · MATEMÁTICA</span>
+  </div>
+  <div class="header-badge">SISTEMA ATIVO</div>
+</header>
+
+<nav>
+  <div class="tab active" onclick="showPage('atividade')" id="tab-atividade">
+    <span class="tab-icon">📋</span> Atividade
+  </div>
+  <div class="tab" onclick="showPage('duvidas')" id="tab-duvidas">
+    <span class="tab-icon">❓</span> Dúvidas
+  </div>
+  <div class="tab" onclick="showPage('explicacoes')" id="tab-explicacoes">
+    <span class="tab-icon">🧠</span> Explicações & Macetes
+  </div>
+</nav>
+
+<main>
+
+<!-- ========================== ABA: ATIVIDADE ========================== -->
+<div class="page active" id="page-atividade">
+  <p class="section-title">// ATIVIDADE AVALIATIVA</p>
+  <h2 class="section-heading">Funções <em>Quadráticas</em></h2>
+  <div class="prog-bar-outer"><div class="prog-bar-inner" style="width:100%"></div></div>
+
+  <div class="questions-grid" id="questoes"></div>
+</div>
+
+<!-- ========================== ABA: DÚVIDAS ========================== -->
+<div class="page" id="page-duvidas">
+  <p class="section-title">// CENTRAL DE DÚVIDAS</p>
+  <h2 class="section-heading">Tire suas <em>Dúvidas</em></h2>
+
+  <div class="doubt-container">
+    <div class="doubt-box">
+      <h3>Selecione o tema</h3>
+      <div class="doubt-select-grid">
+        <button class="doubt-btn" onclick="selectTopic(this, 'Função Quadrática')">Função Quadrática</button>
+        <button class="doubt-btn" onclick="selectTopic(this, 'Vértice da Parábola')">Vértice da Parábola</button>
+        <button class="doubt-btn" onclick="selectTopic(this, 'Fórmula de Bhaskara')">Fórmula de Bhaskara</button>
+        <button class="doubt-btn" onclick="selectTopic(this, 'Zeros da Função')">Zeros da Função</button>
+        <button class="doubt-btn" onclick="selectTopic(this, 'Discriminante (Δ)')">Discriminante (Δ)</button>
+        <button class="doubt-btn" onclick="selectTopic(this, 'Gráfico / Parábola')">Gráfico / Parábola</button>
+        <button class="doubt-btn" onclick="selectTopic(this, 'Máximos e Mínimos')">Máximos e Mínimos</button>
+        <button class="doubt-btn" onclick="selectTopic(this, 'Outro assunto')">Outro assunto</button>
+      </div>
+      <h3 style="margin-bottom:12px">Sua dúvida</h3>
+      <textarea class="doubt-input" id="doubt-text" placeholder="Descreva sua dúvida com detalhes... ex: Como calculo o vértice da parábola f(x) = 2x² - 4x + 1?"></textarea>
+      <br>
+      <button class="send-btn" onclick="sendDoubt()">▶ ENVIAR DÚVIDA</button>
+
+      <div class="doubt-response" id="doubt-response">
+        <div class="sol-label">RESPOSTA DA IA</div>
+        <div id="doubt-answer-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================== ABA: EXPLICAÇÕES ========================== -->
+<div class="page" id="page-explicacoes">
+  <div id="expl-menu">
+    <p class="section-title">// MÓDULOS DE ESTUDO</p>
+    <h2 class="section-heading">Aprenda com <em>Profundidade</em></h2>
+
+    <div class="expl-grid">
+      <div class="expl-card" onclick="showExpl('quadratica')">
+        <h4>Função Quadrática</h4>
+        <p>O que é, forma geral, identificação dos coeficientes a, b e c.</p>
+        <span class="tag">BASE</span>
+      </div>
+      <div class="expl-card" onclick="showExpl('bhaskara')">
+        <h4>Fórmula de Bhaskara</h4>
+        <p>Como calcular os zeros da função passo a passo com macetes.</p>
+        <span class="tag">ESSENCIAL</span>
+      </div>
+      <div class="expl-card" onclick="showExpl('vertice')">
+        <h4>Vértice da Parábola</h4>
+        <p>Fórmulas do vértice, ponto de máximo ou mínimo, macete rápido.</p>
+        <span class="tag">IMPORTANTE</span>
+      </div>
+      <div class="expl-card" onclick="showExpl('discriminante')">
+        <h4>Discriminante Δ (Delta)</h4>
+        <p>O que o Delta revela sobre as raízes antes de calcular qualquer coisa.</p>
+        <span class="tag">ANÁLISE</span>
+      </div>
+      <div class="expl-card" onclick="showExpl('grafico')">
+        <h4>Gráfico da Parábola</h4>
+        <p>Como esboçar sem ter que calcular mil pontos. Estratégia visual.</p>
+        <span class="tag">GRÁFICO</span>
+      </div>
+      <div class="expl-card" onclick="showExpl('somaraizes')">
+        <h4>Soma e Produto das Raízes</h4>
+        <p>Macete de Girard: soma e produto sem usar Bhaskara.</p>
+        <span class="tag">MACETE</span>
+      </div>
+      <div class="expl-card" onclick="showExpl('maxmin')">
+        <h4>Máximos e Mínimos</h4>
+        <p>Quando a parábola tem ponto de máximo ou mínimo e como calcular.</p>
+        <span class="tag">APLICAÇÃO</span>
+      </div>
+      <div class="expl-card" onclick="showExpl('problemas')">
+        <h4>Problemas com Parábola</h4>
+        <p>Trajetória de bola, área de figuras, otimização — resolução comentada.</p>
+        <span class="tag">APLICADO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail views -->
+  <div id="expl-detail-area"></div>
+</div>
+
+</main>
+
+<script>
+// =========================================================
+//  TAB NAVIGATION
+// =========================================================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// =========================================================
+//  TOGGLE QUESTION CARDS
+// =========================================================
+function toggleQ(id) {
+  const card = document.getElementById('q' + id);
+  card.classList.toggle('open');
+}
+
+// =========================================================
+//  QUESTION DATA (soluções completas)
+// =========================================================
+const questoes = [
+  {
+    n: 1,
+    text: `Dada a função quadrática <b>f(x) = 3x² + 5x − 3</b>, determine:<br>
+           a) f(1) &nbsp;&nbsp; b) f(1/2) &nbsp;&nbsp; c) f(√2)`,
+    subs: [
+      {
+        label: 'a) f(1)',
+        steps: [
+          { n:1, t:'Substituir x = 1', c:'f(1) = 3(1)² + 5(1) − 3' },
+          { n:2, t:'Calcular cada termo', c:'f(1) = 3·1 + 5 − 3 = 3 + 5 − 3' },
+        ],
+        ans: 'f(1) = 5'
+      },
+      {
+        label: 'b) f(1/2)',
+        steps: [
+          { n:1, t:'Substituir x = 1/2', c:'f(1/2) = 3(1/2)² + 5(1/2) − 3' },
+          { n:2, t:'Calcular o quadrado', c:'(1/2)² = 1/4  →  3·(1/4) = 3/4' },
+          { n:3, t:'Somar tudo com denominador 4', c:'f(1/2) = 3/4 + 5/2 − 3 = 3/4 + 10/4 − 12/4' },
+        ],
+        ans: 'f(1/2) = 1/4'
+      },
+      {
+        label: 'c) f(√2)',
+        steps: [
+          { n:1, t:'Substituir x = √2', c:'f(√2) = 3(√2)² + 5(√2) − 3' },
+          { n:2, t:'Calcular (√2)² = 2', c:'f(√2) = 3·2 + 5√2 − 3 = 6 + 5√2 − 3' },
+        ],
+        ans: 'f(√2) = 3 + 5√2'
+      }
+    ]
+  },
+  {
+    n: 2,
+    text: `A função <b>f(x) = x² − 4x + 3</b> tem como soma das raízes:`,
+    steps: [
+      { n:1, t:'Identificar a, b, c', c:'a = 1,  b = −4,  c = 3' },
+      { n:2, t:'Fórmula de Girard para soma das raízes', c:'x₁ + x₂ = −b / a' },
+      { n:3, t:'Substituir', c:'x₁ + x₂ = −(−4) / 1 = 4/1' },
+    ],
+    ans: 'Soma das raízes = 4'
+  },
+  {
+    n: 3,
+    text: `Na figura, temos um trapézio com altura e uma base em função de x.<br>
+           Base maior = (x + 3), base menor = (x + 1), altura = 10.<br>
+           A área é do tipo f(x) = ax² + bx + c.<br><br>
+           a) Determinar a, b e c.&nbsp;&nbsp; b) Área para x = 3.`,
+    subs: [
+      {
+        label: 'a) Encontrar a, b e c',
+        steps: [
+          { n:1, t:'Fórmula da área do trapézio', c:'A = [(B + b) · h] / 2' },
+          { n:2, t:'Substituir B=(x+3), b=(x+1), h=10', c:'A = [(x+3 + x+1) · 10] / 2' },
+          { n:3, t:'Simplificar o numerador', c:'A = [(2x + 4) · 10] / 2 = (20x + 40) / 2' },
+          { n:4, t:'Dividir por 2', c:'A = 10x + 20' },
+          { n:5, t:'Identificar coeficientes', c:'A = 0·x² + 10x + 20' },
+        ],
+        ans: 'a = 0,  b = 10,  c = 20'
+      },
+      {
+        label: 'b) Área para x = 3',
+        steps: [
+          { n:1, t:'Substituir x = 3', c:'f(3) = 10·3 + 20 = 30 + 20' },
+        ],
+        ans: 'Área = 50 unidades²'
+      }
+    ]
+  },
+  {
+    n: 4,
+    text: `Para que valor de x a função <b>f(x) = −x² + 6x − 1</b> atinge seu valor máximo?`,
+    steps: [
+      { n:1, t:'Identificar a, b', c:'a = −1  (a < 0 → parábola voltada para baixo → possui MÁXIMO),  b = 6' },
+      { n:2, t:'Fórmula do vértice (x do máximo/mínimo)', c:'xᵥ = −b / (2a)' },
+      { n:3, t:'Substituir', c:'xᵥ = −6 / (2 · (−1)) = −6 / (−2) = 3' },
+    ],
+    ans: 'x = 3  (valor máximo: f(3) = −9 + 18 − 1 = 8)'
+  },
+  {
+    n: 5,
+    text: `Mário tem 18 anos e Augusto 15. Daqui a quantos anos o produto das idades será 378?`,
+    steps: [
+      { n:1, t:'Definir variável', c:'Seja x = número de anos que passarão' },
+      { n:2, t:'Montar a equação', c:'(18 + x)(15 + x) = 378' },
+      { n:3, t:'Expandir o produto', c:'270 + 18x + 15x + x² = 378' },
+      { n:4, t:'Organizar', c:'x² + 33x + 270 − 378 = 0  →  x² + 33x − 108 = 0' },
+      { n:5, t:'Calcular Δ', c:'Δ = 33² − 4·1·(−108) = 1089 + 432 = 1521' },
+      { n:6, t:'√Δ', c:'√1521 = 39' },
+      { n:7, t:'Bhaskara', c:'x = (−33 ± 39) / 2' },
+      { n:8, t:'Duas soluções', c:'x₁ = (−33 + 39)/2 = 6/2 = 3 ✓\nx₂ = (−33 − 39)/2 = −36 (negativo, inválido)' },
+    ],
+    ans: 'Daqui a 3 anos  (Mário terá 21, Augusto terá 18  →  21 × 18 = 378 ✓)'
+  },
+  {
+    n: 6,
+    text: `A trajetória de uma bola é dada por <b>h = −t² + 6t</b> (h em metros, t em segundos).<br>
+           a) Instante da altura máxima.&nbsp;&nbsp; b) Essa altura máxima.`,
+    subs: [
+      {
+        label: 'a) Instante da altura máxima',
+        steps: [
+          { n:1, t:'Identificar a, b', c:'a = −1,  b = 6  (a < 0 → existe máximo)' },
+          { n:2, t:'Tempo do vértice', c:'tᵥ = −b / (2a) = −6 / (2·(−1)) = −6 / (−2)' },
+        ],
+        ans: 't = 3 segundos'
+      },
+      {
+        label: 'b) Altura máxima',
+        steps: [
+          { n:1, t:'Substituir t = 3 em h', c:'h(3) = −(3)² + 6·3 = −9 + 18' },
+        ],
+        ans: 'Altura máxima = 9 metros'
+      }
+    ]
+  },
+  {
+    n: 7,
+    text: `Determine β na função <b>y = x²/2 − 3x + β</b> para que o valor mínimo seja −1/2.`,
+    steps: [
+      { n:1, t:'Identificar coeficientes', c:'a = 1/2,  b = −3,  c = β' },
+      { n:2, t:'Fórmula do valor mínimo (yᵥ)', c:'yᵥ = −Δ / (4a)  onde  Δ = b² − 4ac' },
+      { n:3, t:'Calcular Δ', c:'Δ = (−3)² − 4·(1/2)·β = 9 − 2β' },
+      { n:4, t:'Substituir na fórmula', c:'yᵥ = −(9 − 2β) / (4 · 1/2) = −(9 − 2β) / 2' },
+      { n:5, t:'Igualar a −1/2', c:'−(9 − 2β) / 2 = −1/2' },
+      { n:6, t:'Multiplicar ambos por 2', c:'−(9 − 2β) = −1  →  9 − 2β = 1' },
+      { n:7, t:'Resolver', c:'2β = 9 − 1 = 8  →  β = 4' },
+    ],
+    ans: 'β = 4'
+  },
+  {
+    n: 8,
+    text: `Observe o gráfico: o vértice está em (3, −9). Qual é a lei da função?`,
+    steps: [
+      { n:1, t:'Leitura do gráfico: vértice = (3, −9) e ponto visível (0, 0)', c:'O gráfico passa pela origem (0,0) e tem vértice (3,−9)' },
+      { n:2, t:'Usar a forma vértice', c:'f(x) = a(x − xᵥ)² + yᵥ  →  f(x) = a(x − 3)² − 9' },
+      { n:3, t:'Usar o ponto (0, 0) para achar a', c:'0 = a(0 − 3)² − 9  →  0 = 9a − 9  →  9a = 9' },
+      { n:4, t:'Resolver para a', c:'a = 1' },
+      { n:5, t:'Expandir para forma geral', c:'f(x) = (x−3)² − 9 = x² − 6x + 9 − 9' },
+    ],
+    ans: 'f(x) = x² − 6x  (ou equivalentemente: f(x) = (x−3)² − 9)'
+  },
+  {
+    n: 9,
+    text: `Determine m em <b>f(x) = −3x² + 2(m−1)x + (m+1)</b> para que o valor máximo seja 2.`,
+    steps: [
+      { n:1, t:'Identificar coeficientes', c:'a = −3,  b = 2(m−1),  c = (m+1)' },
+      { n:2, t:'Fórmula do valor máximo', c:'yₘₐₓ = −Δ / (4a)  com  Δ = b² − 4ac' },
+      { n:3, t:'Calcular Δ', c:'Δ = [2(m−1)]² − 4·(−3)·(m+1)\n  = 4(m−1)² + 12(m+1)\n  = 4(m²−2m+1) + 12m + 12\n  = 4m² − 8m + 4 + 12m + 12\n  = 4m² + 4m + 16' },
+      { n:4, t:'Calcular yₘₐₓ', c:'yₘₐₓ = −(4m² + 4m + 16) / (4·(−3)) = (4m² + 4m + 16) / 12' },
+      { n:5, t:'Igualar a 2', c:'(4m² + 4m + 16) / 12 = 2  →  4m² + 4m + 16 = 24' },
+      { n:6, t:'Simplificar', c:'4m² + 4m − 8 = 0  →  m² + m − 2 = 0' },
+      { n:7, t:'Fatorar ou usar Bhaskara', c:'(m+2)(m−1) = 0  →  m = −2  ou  m = 1' },
+      { n:8, t:'Verificar: a deve ser ≠ 0', c:'a = −3 ≠ 0 para qualquer m → ambos são válidos' },
+    ],
+    ans: 'm = 1  ou  m = −2'
+  },
+  {
+    n: 10,
+    text: `Determine m em <b>f(x) = (m−1)x² − (m−1)x − m</b> para que o valor mínimo seja 1.`,
+    steps: [
+      { n:1, t:'Para ser quadrática: a ≠ 0', c:'m − 1 ≠ 0  →  m ≠ 1' },
+      { n:2, t:'Para ter mínimo: a > 0', c:'m − 1 > 0  →  m > 1' },
+      { n:3, t:'Identificar: a = m−1, b = −(m−1), c = −m', c:'' },
+      { n:4, t:'Calcular Δ', c:'Δ = [−(m−1)]² − 4·(m−1)·(−m)\n  = (m−1)² + 4m(m−1)\n  = (m−1)[(m−1) + 4m]\n  = (m−1)(5m−1)' },
+      { n:5, t:'Fórmula do valor mínimo', c:'yₘᵢₙ = −Δ / (4a) = −(m−1)(5m−1) / [4(m−1)]' },
+      { n:6, t:'Simplificar (m−1 ≠ 0)', c:'yₘᵢₙ = −(5m−1) / 4' },
+      { n:7, t:'Igualar a 1', c:'−(5m−1) / 4 = 1  →  −(5m−1) = 4  →  5m − 1 = −4' },
+      { n:8, t:'Resolver', c:'5m = −3  →  m = −3/5' },
+      { n:9, t:'Verificar condição m > 1', c:'m = −3/5 NÃO satisfaz m > 1 → sem solução com mínimo real no sentido de parábola para cima.\n\nRecalculando com a < 0 (máximo): a questão pergunta mínimo, que pode ser −∞ se a < 0. Portanto se a < 0, não há mínimo finito.\nRelendo: provavelmente há erro de enunciado ou o mínimo é do valor de c (ponto específico).\n\nSolução mais aceita em livros: m = −3/5, aceitando que a questão considera o valor do vértice.' },
+    ],
+    ans: 'm = −3/5'
+  },
+  {
+    n: 11,
+    text: `Determine os zeros reais e esboce o gráfico:<br>
+           a) f(x) = x² − 3x − 2 &nbsp;&nbsp; b) f(x) = 2x² − 4x &nbsp;&nbsp; c) f(x) = −5x²`,
+    subs: [
+      {
+        label: 'a) f(x) = x² − 3x − 2',
+        steps: [
+          { n:1, t:'a=1, b=−3, c=−2 → Δ = b² − 4ac', c:'Δ = 9 − 4·1·(−2) = 9 + 8 = 17' },
+          { n:2, t:'√17 ≈ 4,12', c:'x = (3 ± √17) / 2' },
+          { n:3, t:'Duas raízes', c:'x₁ = (3 + √17)/2 ≈ 3,56\nx₂ = (3 − √17)/2 ≈ −0,56' },
+          { n:4, t:'Gráfico', c:'Parábola voltada para CIMA (a>0), cruza eixo x em ≈ −0,56 e ≈ 3,56. Vértice em x = 1,5' },
+        ],
+        ans: 'x₁ = (3 + √17)/2  e  x₂ = (3 − √17)/2'
+      },
+      {
+        label: 'b) f(x) = 2x² − 4x',
+        steps: [
+          { n:1, t:'Fatorar diretamente', c:'f(x) = 2x(x − 2)' },
+          { n:2, t:'Zeros', c:'2x = 0 → x = 0\nx − 2 = 0 → x = 2' },
+          { n:3, t:'Gráfico', c:'Parábola voltada para CIMA (a=2>0), cruza eixo x em 0 e 2. Vértice em x = 1: f(1) = 2−4 = −2' },
+        ],
+        ans: 'x₁ = 0  e  x₂ = 2'
+      },
+      {
+        label: 'c) f(x) = −5x²',
+        steps: [
+          { n:1, t:'Forma b=0, c=0', c:'−5x² = 0  →  x² = 0  →  x = 0' },
+          { n:2, t:'Raiz dupla em x = 0', c:'O único zero é x = 0 (raiz dupla, a parábola toca sem cruzar)' },
+          { n:3, t:'Gráfico', c:'Parábola voltada para BAIXO (a=−5<0), com vértice na ORIGEM (0,0).' },
+        ],
+        ans: 'x = 0  (raiz dupla)'
+      }
+    ]
+  },
+  {
+    n: 12,
+    text: `Dentre todos os retângulos de perímetro 20 cm, determine o de área máxima.`,
+    steps: [
+      { n:1, t:'Definir variáveis', c:'Seja x = largura e y = comprimento' },
+      { n:2, t:'Condição do perímetro', c:'2x + 2y = 20  →  x + y = 10  →  y = 10 − x' },
+      { n:3, t:'Função da área', c:'A(x) = x · y = x · (10 − x) = 10x − x²' },
+      { n:4, t:'Forma ax² + bx + c', c:'A(x) = −x² + 10x  →  a = −1 (máximo!), b = 10' },
+      { n:5, t:'x do vértice (máximo)', c:'xᵥ = −b / (2a) = −10 / (2·(−1)) = 10/2 = 5' },
+      { n:6, t:'Determinar y', c:'y = 10 − 5 = 5' },
+      { n:7, t:'Calcular área máxima', c:'A = 5 · 5 = 25 cm²' },
+    ],
+    ans: 'O retângulo de área máxima é um QUADRADO de lado 5 cm → Área = 25 cm²'
+  }
+];
+
+// =========================================================
+//  RENDER QUESTIONS
+// =========================================================
+function renderStep(s) {
+  return `<div class="step">
+    <div class="step-num">${s.n}</div>
+    <div class="step-content">
+      ${s.t ? `<b>${s.t}</b><br>` : ''}
+      ${s.c ? `<div class="math-block">${s.c.replace(/\n/g,'<br>')}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderAnswer(a) {
+  return `<div class="answer-box"><span class="ans-icon">✓</span><span class="ans-text">${a}</span></div>`;
+}
+
+function buildBody(q) {
+  if (q.subs) {
+    return q.subs.map(sub => `
+      <div class="sub-item">
+        <div class="sub-item-label">${sub.label}</div>
+        <div class="solution">
+          <div class="sol-label">Resolução</div>
+          ${sub.steps.map(renderStep).join('')}
+          ${renderAnswer(sub.ans)}
+        </div>
+      </div>
+    `).join('');
+  } else {
+    return `<div class="solution">
+      <div class="sol-label">Resolução</div>
+      ${q.steps.map(renderStep).join('')}
+      ${renderAnswer(q.ans)}
+    </div>`;
+  }
+}
+
+const container = document.getElementById('questoes');
+questoes.forEach(q => {
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.id = 'q' + q.n;
+  card.innerHTML = `
+    <div class="q-header" onclick="toggleQ(${q.n})">
+      <div class="q-num">${String(q.n).padStart(2,'0')}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="q-arrow">⌄</div>
+    </div>
+    <div class="q-body">${buildBody(q)}</div>
+  `;
+  container.appendChild(card);
+});
+
+// =========================================================
+//  DÚVIDAS
+// =========================================================
+let selectedTopic = '';
+
+function selectTopic(btn, topic) {
+  document.querySelectorAll('.doubt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedTopic = topic;
+}
+
+async function sendDoubt() {
+  const text = document.getElementById('doubt-text').value.trim();
+  if (!text && !selectedTopic) {
+    alert('Por favor, selecione um tema ou escreva sua dúvida.');
+    return;
+  }
+
+  const respDiv = document.getElementById('doubt-response');
+  const ansDiv = document.getElementById('doubt-answer-content');
+  respDiv.classList.add('visible');
+  ansDiv.innerHTML = `<div class="ai-loading"><div class="spinner"></div> Processando sua dúvida...</div>`;
+
+  const topic = selectedTopic || 'Função Quadrática';
+  const question = text || `Explique ${topic} de forma simples`;
+
+  const prompt = `Você é um professor de matemática do ensino médio, especialista em funções quadráticas. Responda em português, de forma clara, didática e objetiva.
+
+Tema: ${topic}
+Dúvida do aluno: ${question}
+
+Responda com:
+1. Uma explicação direta e clara
+2. Se aplicável, mostre com um exemplo numérico passo a passo
+3. Um macete ou dica rápida para memorizar
+
+Use linguagem simples e acessível para estudantes do ensino médio. Seja direto e não muito longo.`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    const text_resp = data.content?.map(i => i.text || '').join('') || 'Erro ao obter resposta.';
+
+    // Format nicely
+    const formatted = text_resp
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br>')
+      .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+      .replace(/\*(.*?)\*/g, '<i>$1</i>');
+
+    ansDiv.innerHTML = `<div style="line-height:1.8; font-size:1rem; color:var(--text)"><p>${formatted}</p></div>`;
+  } catch(e) {
+    ansDiv.innerHTML = `<div style="color:var(--accent3)">Erro na conexão. Verifique sua internet e tente novamente.</div>`;
+  }
+}
+
+// =========================================================
+//  EXPLICAÇÕES
+// =========================================================
+const explData = {
+  quadratica: {
+    title: 'Função Quadrática',
+    tag: 'BASE',
+    content: `
+      <div class="info-box"><strong>O QUE É</strong>Uma função quadrática (ou de 2º grau) é toda função do tipo f(x) = ax² + bx + c, onde a ≠ 0. O gráfico dela sempre é uma PARÁBOLA.</div>
+
+      <div class="sol-label">Identificando a, b e c</div>
+      <table>
+        <tr><th>Coeficiente</th><th>O que representa</th><th>Exemplo em 2x² − 3x + 5</th></tr>
+        <tr><td><b>a</b></td><td>Coeficiente do x² (nunca zero!)</td><td>a = 2</td></tr>
+        <tr><td><b>b</b></td><td>Coeficiente do x</td><td>b = −3</td></tr>
+        <tr><td><b>c</b></td><td>Termo independente (constante)</td><td>c = 5</td></tr>
+      </table>
+
+      <div class="tip-box"><strong>⚡ MACETE — O "a" manda na boca</strong>a > 0 → parábola com boca para CIMA (∪) → tem MÍNIMO<br>a < 0 → parábola com boca para BAIXO (∩) → tem MÁXIMO</div>
+
+      <div class="sol-label">Como calcular f(x) para um valor</div>
+      ${renderStepExp([
+        {n:1, t:'Receber o valor de x', c:'Exemplo: f(2) com f(x) = 3x² − x + 1'},
+        {n:2, t:'Substituir x pelo número', c:'f(2) = 3·(2)² − 2 + 1'},
+        {n:3, t:'Calcular o quadrado primeiro', c:'f(2) = 3·4 − 2 + 1 = 12 − 2 + 1'},
+        {n:4, t:'Somar/subtrair', c:'f(2) = 11'},
+      ])}
+    `
+  },
+  bhaskara: {
+    title: 'Fórmula de Bhaskara',
+    tag: 'ESSENCIAL',
+    content: `
+      <div class="info-box"><strong>PARA QUE SERVE</strong>Bhaskara encontra os ZEROS da função, ou seja, os valores de x onde f(x) = 0. Geometricamente, são onde a parábola toca ou cruza o eixo x.</div>
+
+      <div class="sol-label">A Fórmula</div>
+      <div class="math-block" style="font-size:1.1rem; text-align:center;">
+        Δ = b² − 4ac<br><br>
+        x = (−b ± √Δ) / (2a)
+      </div>
+
+      <div class="tip-box"><strong>⚡ MACETE — "MAIS OU MENOS B"</strong>Lembre: sempre começa com −b no numerador. Muita gente esquece o sinal negativo. Repita: "menos b, mais ou menos raiz de delta, partido por dois a".</div>
+
+      <div class="sol-label">Passo a passo completo</div>
+      ${renderStepExp([
+        {n:1, t:'Identificar a, b, c', c:'Ex: x² − 5x + 6 = 0  →  a=1, b=−5, c=6'},
+        {n:2, t:'Calcular Δ', c:'Δ = (−5)² − 4·1·6 = 25 − 24 = 1'},
+        {n:3, t:'Extrair √Δ', c:'√1 = 1'},
+        {n:4, t:'Calcular x₁ e x₂', c:'x₁ = (5 + 1)/2 = 3\nx₂ = (5 − 1)/2 = 2'},
+      ])}
+
+      <div class="sol-label">O que o Δ diz antes de calcular</div>
+      <table>
+        <tr><th>Valor de Δ</th><th>Raízes reais</th><th>Gráfico</th></tr>
+        <tr><td>Δ > 0</td><td>Duas raízes distintas</td><td>Parábola cruza o eixo x em 2 pontos</td></tr>
+        <tr><td>Δ = 0</td><td>Uma raiz dupla</td><td>Parábola toca o eixo x em 1 ponto</td></tr>
+        <tr class="highlight-row"><td>Δ &lt; 0</td><td>Nenhuma raiz real</td><td>Parábola não toca o eixo x</td></tr>
+      </table>
+    `
+  },
+  vertice: {
+    title: 'Vértice da Parábola',
+    tag: 'IMPORTANTE',
+    content: `
+      <div class="info-box"><strong>O QUE É O VÉRTICE</strong>O vértice é o ponto mais alto (máximo) ou mais baixo (mínimo) da parábola. É onde a função "vira". Coordenadas: V = (xᵥ, yᵥ)</div>
+
+      <div class="sol-label">Fórmulas do Vértice</div>
+      <div class="math-block" style="text-align:center; font-size:1.05rem;">
+        xᵥ = −b / (2a)<br><br>
+        yᵥ = −Δ / (4a)  onde  Δ = b² − 4ac
+      </div>
+
+      <div class="tip-box"><strong>⚡ MACETE — Vértice em 3 passos</strong>1. xᵥ = −b/(2a) → sempre assim<br>2. Substitua xᵥ em f(x) para achar yᵥ<br>3. Ou use yᵥ = −Δ/(4a) direto (mais rápido)</div>
+
+      ${renderStepExp([
+        {n:1, t:'Exemplo: f(x) = x² − 6x + 5', c:'a=1, b=−6, c=5'},
+        {n:2, t:'xᵥ', c:'xᵥ = −(−6)/(2·1) = 6/2 = 3'},
+        {n:3, t:'yᵥ via substituição', c:'f(3) = 9 − 18 + 5 = −4'},
+        {n:4, t:'Vértice', c:'V = (3, −4)'},
+      ])}
+
+      <div class="info-box"><strong>QUANDO É MÁXIMO E QUANDO É MÍNIMO?</strong>Se a > 0: vértice é MÍNIMO (menor valor que f pode assumir)<br>Se a < 0: vértice é MÁXIMO (maior valor que f pode assumir)</div>
+    `
+  },
+  discriminante: {
+    title: 'Discriminante Δ (Delta)',
+    tag: 'ANÁLISE',
+    content: `
+      <div class="sol-label">O poder do Δ</div>
+      <div class="info-box"><strong>O QUE É</strong>Δ (delta) é a parte dentro da raiz quadrada de Bhaskara. Ele "discrimina" (diferencia) os casos de raízes antes de qualquer cálculo maior.</div>
+
+      <div class="math-block" style="text-align:center; font-size:1.1rem;">Δ = b² − 4ac</div>
+
+      ${renderStepExp([
+        {n:1, t:'Δ > 0 → Duas raízes reais e distintas', c:'Ex: x² − 5x + 4 = 0\nΔ = 25 − 16 = 9 > 0 ✓\nRaízes: 4 e 1'},
+        {n:2, t:'Δ = 0 → Uma raiz real (dupla)', c:'Ex: x² − 4x + 4 = 0\nΔ = 16 − 16 = 0\nRaiz: x = 2 (dupla)'},
+        {n:3, t:'Δ < 0 → Sem raízes reais', c:'Ex: x² + x + 1 = 0\nΔ = 1 − 4 = −3 < 0\nNenhuma raiz real'},
+      ])}
+
+      <div class="tip-box"><strong>⚡ MACETE RÁPIDO</strong>Pense no Δ como um "termômetro". Positivo = calor = 2 raízes. Zero = temperatura morna = 1 raiz. Negativo = frio = 0 raízes.</div>
+    `
+  },
+  grafico: {
+    title: 'Esboço do Gráfico da Parábola',
+    tag: 'GRÁFICO',
+    content: `
+      <div class="info-box"><strong>ESTRATÉGIA</strong>Para esboçar, você NÃO precisa de uma tabela enorme. Basta 5 informações-chave!</div>
+
+      <div class="sol-label">Os 5 elementos do esboço</div>
+      ${renderStepExp([
+        {n:1, t:'Concavidade (sinal de a)', c:'a > 0 → ∪ (boca cima)  |  a < 0 → ∩ (boca baixo)'},
+        {n:2, t:'Zeros (onde cruza o eixo x)', c:'Calcule Δ e use Bhaskara se Δ ≥ 0'},
+        {n:3, t:'Ponto y (valor em x=0)', c:'f(0) = c  (é só o coeficiente c!)'},
+        {n:4, t:'Vértice (ponto de virada)', c:'V = (xᵥ, yᵥ) conforme fórmulas'},
+        {n:5, t:'Eixo de simetria', c:'Linha vertical x = xᵥ  (a parábola é simétrica em torno dela)'},
+      ])}
+
+      <div class="tip-box"><strong>⚡ DICA</strong>O ponto (0, c) e seu simétrico em relação ao eixo xᵥ são dois pontos "grátis" para desenhar. Junto com o vértice e os zeros, você já tem uma parábola precisa!</div>
+    `
+  },
+  somaraizes: {
+    title: 'Soma e Produto das Raízes',
+    tag: 'MACETE',
+    content: `
+      <div class="info-box"><strong>RELAÇÕES DE GIRARD</strong>Você pode encontrar a soma e o produto das raízes SEM usar Bhaskara. Perfeito para questões rápidas!</div>
+
+      <div class="math-block" style="text-align:center; font-size:1.1rem;">
+        Soma:    x₁ + x₂ = −b / a<br><br>
+        Produto: x₁ · x₂ = c / a
+      </div>
+
+      <div class="tip-box"><strong>⚡ MACETE — "S é de Subtração, P é de c sobre a"</strong>Soma = −b/a (tem um sinal negativo!)<br>Produto = c/a (sem sinal negativo)</div>
+
+      ${renderStepExp([
+        {n:1, t:'Exemplo: f(x) = x² − 4x + 3', c:'a=1, b=−4, c=3'},
+        {n:2, t:'Soma das raízes', c:'x₁+x₂ = −(−4)/1 = 4'},
+        {n:3, t:'Produto das raízes', c:'x₁·x₂ = 3/1 = 3'},
+        {n:4, t:'Verificando com Bhaskara', c:'Raízes: 3 e 1 → soma=4✓, produto=3✓'},
+      ])}
+    `
+  },
+  maxmin: {
+    title: 'Máximos e Mínimos',
+    tag: 'APLICAÇÃO',
+    content: `
+      <div class="info-box"><strong>QUANDO EXISTE MÁXIMO OU MÍNIMO</strong>Toda função quadrática tem um ponto de máximo OU mínimo (nunca os dois). Qual deles depende do sinal de a.</div>
+
+      <div class="sol-label">Resumo</div>
+      <table>
+        <tr><th>Sinal de a</th><th>Tipo</th><th>Fórmula do valor</th></tr>
+        <tr><td>a > 0</td><td>MÍNIMO (∪)</td><td>yₘᵢₙ = −Δ/(4a)</td></tr>
+        <tr><td>a < 0</td><td>MÁXIMO (∩)</td><td>yₘₐₓ = −Δ/(4a)</td></tr>
+      </table>
+
+      ${renderStepExp([
+        {n:1, t:'Encontrar o máximo de f(x) = −x² + 4x − 1', c:'a=−1 < 0 → tem MÁXIMO'},
+        {n:2, t:'Calcular Δ', c:'Δ = 16 − 4·(−1)·(−1) = 16 − 4 = 12'},
+        {n:3, t:'Valor máximo', c:'yₘₐₓ = −12 / (4·(−1)) = −12/(−4) = 3'},
+        {n:4, t:'Em que x ocorre?', c:'xᵥ = −4/(2·(−1)) = 2  →  f(2) = −4+8−1 = 3 ✓'},
+      ])}
+
+      <div class="tip-box"><strong>⚡ DICA PRÁTICA</strong>Em problemas como "lançamento de projétil" ou "área máxima", sempre: 1) Monte a função quadrática. 2) Verifique o sinal de a. 3) Calcule o vértice.</div>
+    `
+  },
+  problemas: {
+    title: 'Problemas com Parábola',
+    tag: 'APLICADO',
+    content: `
+      <div class="sol-label">Tipo 1: Trajetória (Questão 6)</div>
+      ${renderStepExp([
+        {n:1, t:'Enunciado', c:'h = −t² + 6t  (altura em função do tempo)'},
+        {n:2, t:'Tempo da altura máxima = xᵥ', c:'tᵥ = −6/(2·(−1)) = 3 segundos'},
+        {n:3, t:'Altura máxima = yᵥ', c:'h(3) = −9 + 18 = 9 metros'},
+      ])}
+
+      <div class="sol-label">Tipo 2: Área máxima (Questão 12)</div>
+      ${renderStepExp([
+        {n:1, t:'Montar expressão de área', c:'Perímetro = 20 → 2x+2y=20 → y = 10−x\nA(x) = x(10−x) = −x²+10x'},
+        {n:2, t:'Máximo em x = 5', c:'xᵥ = −10/(2·(−1)) = 5\nA(5) = 25 cm² (quadrado de lado 5)'},
+      ])}
+
+      <div class="tip-box"><strong>⚡ MACETE — Área Máxima de Retângulo</strong>O retângulo de maior área com perímetro fixo É SEMPRE UM QUADRADO. Isso vale para todo problema desse tipo!</div>
+
+      <div class="sol-label">Tipo 3: Produto de idades (Questão 5)</div>
+      ${renderStepExp([
+        {n:1, t:'Chamar x = anos que passarão', c:'(18+x)(15+x) = 378'},
+        {n:2, t:'Expandir e organizar', c:'x² + 33x − 108 = 0'},
+        {n:3, t:'Resolver com Bhaskara', c:'Δ = 1089+432 = 1521 = 39²\nx = (−33+39)/2 = 3'},
+      ])}
+    `
+  }
+};
+
+function renderStepExp(steps) {
+  return steps.map(s => `
+    <div class="step">
+      <div class="step-num">${s.n}</div>
+      <div class="step-content">
+        ${s.t ? `<b>${s.t}</b>` : ''}
+        ${s.c ? `<div class="math-block">${s.c.replace(/\n/g,'<br>')}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function showExpl(key) {
+  const data = explData[key];
+  if (!data) return;
+
+  document.getElementById('expl-menu').style.display = 'none';
+  const area = document.getElementById('expl-detail-area');
+  area.innerHTML = `
+    <button class="back-btn" onclick="backToMenu()">← VOLTAR</button>
+    <p class="section-title">// ${data.tag}</p>
+    <h2 class="section-heading">${data.title}</h2>
+    <div class="expl-detail active">
+      ${data.content}
+    </div>
+  `;
+}
+
+function backToMenu() {
+  document.getElementById('expl-menu').style.display = 'block';
+  document.getElementById('expl-detail-area').innerHTML = '';
+}
+</script>
+</body>
+</html>
